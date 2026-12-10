@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OPS Aduana GUA</title>
+<meta name="theme-color" content="#0b3e9d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="OPS Aduana">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="ops-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#0b3e9d}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f1f5fb}
+#off{display:none;position:fixed;inset:0;color:#fff;font-family:Arial,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px}
+</style></head><body>
+<iframe id="app" src="https://script.google.com/a/macros/aeropost.com/s/AKfycbx154XFvMFxfDP1H3qkk9UnsZYEt9kYB7nRwirOrPXbtM5zwW4J-Rc6Co9fuhwjwNV8/exec" allow="clipboard-write"></iframe>
+<div id="off">Sin conexión a internet.<br>Revisa tu señal y vuelve a abrir la app.</div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+function net(){var on=navigator.onLine;document.getElementById('off').style.display=on?'none':'flex';document.getElementById('app').style.display=on?'block':'none';}
+window.addEventListener('online',function(){net();document.getElementById('app').src=document.getElementById('app').src});window.addEventListener('offline',net);net();
+</script></body></html>
