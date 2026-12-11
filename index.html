@@ -18,9 +18,11 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f1f5fb
 #ayuda{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.55);align-items:flex-end;justify-content:center;font-family:Arial,sans-serif}
 #ayuda div{background:#fff;color:#13254a;border-radius:16px 16px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom,0px));max-width:480px;width:100%;line-height:1.5}
 #ayuda h3{margin:0 0 8px;color:#0b3e9d}#ayuda button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:10px;background:#0b3e9d;color:#fff;font:700 15px Arial,sans-serif}
+#dir{display:none;position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;background:#fff;color:#0b3e9d;border:1px solid #0b3e9d;border-radius:24px;padding:9px 14px;font:700 14px Arial,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 </style></head><body>
 <iframe id="app" src="https://script.google.com/a/macros/aeropost.com/s/AKfycbx154XFvMFxfDP1H3qkk9UnsZYEt9kYB7nRwirOrPXbtM5zwW4J-Rc6Co9fuhwjwNV8/exec" allow="clipboard-write"></iframe>
 <div id="off">Sin conexión a internet.<br>Revisa tu señal y vuelve a abrir la app.</div>
+<button id="dir" type="button">¿En blanco? Abrir directo</button>
 <button id="inst" type="button"><b>⬇</b> Instalar app <i id="instx" aria-label="Ocultar">✕</i></button>
 <div id="ayuda" role="dialog"><div><h3>Instalar OPS Aduana</h3><p id="ayudatxt"></p><button type="button" id="ayudaok">Entendido</button></div></div>
 <script>
@@ -44,5 +46,13 @@ window.addEventListener('online',function(){net();document.getElementById('app')
       :'En Chrome toca los <b>3 puntos ⋮</b> arriba a la derecha y luego <b>“Instalar app”</b> o <b>“Agregar a la pantalla principal”</b>. Te queda el ícono A.S como una app.';
     dlg.style.display='flex'});
   document.getElementById('ayudaok').addEventListener('click',function(){dlg.style.display='none'});
+})();
+
+(function(){
+  var URLAPP=document.getElementById('app').src,d=document.getElementById('dir'),modo=null;
+  try{modo=localStorage.getItem('ops_modo')}catch(e){}
+  if(modo==='directo'&&navigator.onLine){location.replace(URLAPP);return}
+  setTimeout(function(){d.style.display='block'},6000);setTimeout(function(){d.style.display='none'},30000);
+  d.addEventListener('click',function(){try{localStorage.setItem('ops_modo','directo')}catch(e){};location.href=URLAPP});
 })();
 </script></body></html>
